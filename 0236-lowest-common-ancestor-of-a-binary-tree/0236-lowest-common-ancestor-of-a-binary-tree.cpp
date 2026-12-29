@@ -9,35 +9,15 @@
  */
 class Solution {
 public:
-    bool rtn(TreeNode* root , TreeNode* node , vector<TreeNode*>&path){
-     if(root==NULL) return false ;
-    path.push_back(root) ;
-     if(root==node) {  return true ;}
-     if((rtn(root->left,node,path) || rtn(root->right,node,path)) ) {
-        return true;
-
-     }
-     path.pop_back() ;
-     return false  ;
-      
-    }
+   
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        vector<TreeNode*>pathp;
-        vector<TreeNode*>pathq ;
-        rtn(root,p,pathp) ;
-        rtn(root,q,pathq) ;
-        TreeNode* lca = nullptr;
-int i = 0;
-while (i < pathp.size() && i < pathq.size()) {
-    if (pathp[i] == pathq[i]) {
-        lca = pathp[i];
-    } else {
-        break;
-    }
-    i++;
-}
-return lca;
-        
+     if(root==NULL || root==p || root==q) return root;
+     TreeNode* l = lowestCommonAncestor(root->left,p,q) ;
+    TreeNode* r = lowestCommonAncestor(root->right,p,q) ;
+    if(l==NULL) return r ;
+    else if(r==NULL) return l ;
+     return root ;
+     
 
     }
 };
